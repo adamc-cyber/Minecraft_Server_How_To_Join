@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join AmpGuardian</title>
+    <style>
+        :root {
+            --mc-green: #3ea02a;
+            --mc-dark: #1e1e1e;
+            --mc-gray: #333333;
+            --text-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--mc-dark);
+            color: var(--text-light);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--mc-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border-bottom: 5px solid var(--mc-green);
+        }
+
+        h1 { color: var(--mc-green); margin-bottom: 0.5rem; }
+        p { opacity: 0.9; margin-bottom: 1.5rem; }
+
+        .ip-box {
+            background: #000;
+            padding: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 1px dashed var(--mc-green);
+            margin-bottom: 2rem;
+        }
+
+        .ip-box:hover { transform: scale(1.02); }
+        .ip-text { font-family: monospace; font-size: 1.2rem; display: block; }
+
+        .steps { text-align: left; }
+        .step { margin-bottom: 1rem; display: flex; align-items: flex-start; }
+        .step-num {
+            background: var(--mc-green);
+            min-width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        footer { margin-top: 2rem; font-size: 0.8rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SCP Server</h1>
+    <p>Ready to play? Follow the steps below.</p>
+
+    <div class="ip-box" onclick="copyIP()">
+        <span id="serverIP" class="ip-text">ampguardian.org</span>
+        <small>(Click to copy IP)</small>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div>Launch <strong>Curse Forge</strong>.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div>Use the <strong>Sculk 3.1</strong> Modpack from discord minecraft channel.</div>
+        </div>
+		 <div class="step">
+            <div class="step-num">3</div>
+            <div>Launch the game.</div>
+        </div>
+		 <div class="step">
+            <div class="step-num">4</div>
+            <div>Click <strong>Multiplayer</strong> from the main menu.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">5</div>
+            <div>Click <strong>Add Server</strong>.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">6</div>
+            <div>Paste <code>ampguardian.org</code> into the Server Address box.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">7</div>
+            <div>Hit <strong>Done</strong> and double-click the server to join!</div>
+        </div>
+    </div>
+
+    <footer>Server Address: ampguardian.org</footer>
+</div>
+
+<script>
+    function copyIP() {
+        const ip = document.getElementById('serverIP').innerText;
+        navigator.clipboard.writeText(ip).then(() => {
+            alert('IP Copied to clipboard!');
+        });
+    }
+</script>
+
+</body>
+</html>
